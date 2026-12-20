@@ -402,7 +402,7 @@ After an exact cache miss, decline such a variant if we already specialized this
 with concrete captures. A shape is only a cost heuristic. A collision leaves the original
 call intact and never redirects it to a specialization with a different signature.
 -/
-private def skipImpreciseVariant (declName : Name) (params : Array (Param .pure)) (key : Expr) :
+def skipImpreciseVariant (declName : Name) (params : Array (Param .pure)) (key : Expr) :
     SpecializeM Bool := do
   if params.isEmpty || hasSpecializeAttribute (← getEnv) declName then return false
   let mut body := key
